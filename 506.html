@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>506 错误 - 变体也协商</title>
+  <meta name="keywords" content="">
+  <meta name="description" content="">
+  <meta name="renderer" content="webkit">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black"> 
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="format-detection" content="telephone=no">
+  <meta HTTP-EQUIV="pragma" CONTENT="no-cache"> 
+  <meta HTTP-EQUIV="Cache-Control" CONTENT="no-store, must-revalidate"> 
+  <meta HTTP-EQUIV="expires" CONTENT="Wed, 26 Feb 1997 08:21:57 GMT"> 
+  <meta HTTP-EQUIV="expires" CONTENT="0">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      font: 16px arial,'Microsoft Yahei','Hiragino Sans GB',sans-serif;
+      background: linear-gradient(135deg, #66bb6a 0%, #43a047 100%);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+    }
+    
+    /* 背景动画元素 */
+    .bg-shapes {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+    
+    .shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.1;
+      animation: float 20s infinite ease-in-out;
+    }
+    
+    .shape:nth-child(1) {
+      width: 100px;
+      height: 100px;
+      background: #fff;
+      top: 20%;
+      left: 10%;
+      animation-delay: 0s;
+    }
+    
+    .shape:nth-child(2) {
+      width: 150px;
+      height: 150px;
+      background: #ff6b6b;
+      top: 60%;
+      right: 15%;
+      animation-delay: -5s;
+    }
+    
+    .shape:nth-child(3) {
+      width: 80px;
+      height: 80px;
+      background: #4ecdc4;
+      bottom: 20%;
+      left: 20%;
+      animation-delay: -10s;
+    }
+    
+    .shape:nth-child(4) {
+      width: 120px;
+      height: 120px;
+      background: #ffe66d;
+      top: 30%;
+      right: 25%;
+      animation-delay: -15s;
+    }
+    
+    @keyframes float {
+      0%, 100% {
+        transform: translateY(0px) rotate(0deg);
+      }
+      25% {
+        transform: translateY(-50px) rotate(90deg);
+      }
+      50% {
+        transform: translateY(20px) rotate(180deg);
+      }
+      75% {
+        transform: translateY(-30px) rotate(270deg);
+      }
+    }
+    
+    .content {
+      width: 90%;
+      max-width: 600px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+      animation: fadeInUp 1s ease-out;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .error-card {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      backdrop-filter: blur(10px);
+      transition: all 0.3s ease;
+    }
+    
+    .error-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.15);
+    }
+    
+    .error-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .error-code {
+      font-size: 80px;
+      font-weight: bold;
+      color: #66bb6a;
+      margin: 0;
+      animation: bounce 2s infinite;
+      display: inline-block;
+    }
+    
+    @keyframes bounce {
+      0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+      }
+      40% {
+        transform: translateY(-20px);
+      }
+      60% {
+        transform: translateY(-10px);
+      }
+    }
+    
+    h1 {
+      margin: 10px 0 0 0;
+      color: #333;
+      font-size: 28px;
+      font-weight: 600;
+    }
+    
+    .error-desc {
+      color: #666;
+      font-size: 16px;
+      margin: 15px 0 30px 0;
+    }
+
+    @keyframes slideInLeft {
+      from {
+        opacity: 0;
+        transform: translateX(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    @keyframes slideInRight {
+      from {
+        opacity: 0;
+        transform: translateX(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateX(0);
+      }
+    }
+    
+    .floating-icon {
+      text-align: center;
+      font-size: 60px;
+      margin: 20px 0;
+      animation: float 3s ease-in-out infinite;
+    }
+    
+    /* 响应式设计 */
+    @media (max-width: 768px) {
+      .error-card {
+        padding: 30px 20px;
+      }
+      
+      .error-code {
+        font-size: 60px;
+      }
+      
+      h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 背景动画 -->
+  <div class="bg-shapes">
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+    <div class="shape"></div>
+  </div>
+  
+  <div class="content">
+    <div class="error-card">
+      <div class="error-header">
+        <div class="floating-icon">🎭</div>
+        <div class="error-code">506</div>
+        <h1>变体也协商</h1>
+        <p class="error-desc">哎呀，服务器在处理变体资源时遇到了问题...</p>
+      </div>
+      
+      <div style="text-align: center; margin-top: 30px; padding: 20px; background: rgba(102, 187, 106, 0.1); border-radius: 15px; animation: fadeIn 1.5s ease;">
+        BUG反馈：<a href="mailto:pigeons2023@hotmail.com?subject=艹蛋，又有BUG！！！" style="color: black; text-decoration: none;">pigeons2023@hotmail.com</a>
+      </div>
+    </div>
+  </div> 
+</body>
+</html>
